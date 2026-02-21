@@ -399,7 +399,7 @@ export default function ChatWindow({
                               <React.Fragment key={group.date}>
                                    <div className="message-date-divider"><span>{group.date}</span></div>
                                    {group.messages.map(msg => (
-                                        <div key={msg.id} ref={el => el ? messageRefs.current.set(msg.id, el) : messageRefs.current.delete(msg.id)} style={{ transition: 'background 0.5s' }}>
+                                        <div key={msg.id} ref={el => { if (el) messageRefs.current.set(msg.id, el); else messageRefs.current.delete(msg.id); }} style={{ transition: 'background 0.5s' }}>
                                              <MessageBubble
                                                   message={msg}
                                                   isOwn={msg.senderId === currentUser.id}

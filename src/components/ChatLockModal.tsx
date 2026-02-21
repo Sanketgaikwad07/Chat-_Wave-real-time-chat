@@ -11,7 +11,7 @@ interface Props {
 export default function ChatLockModal({ conversationName, onUnlock, onCancel, onSetPin, mode }: Props) {
      const [pin, setPin] = useState(['', '', '', '']);
      const [confirmPin, setConfirmPin] = useState(['', '', '', '']);
-     const [phase, setPhase] = useState<'enter' | 'confirm'>(mode === 'setpin' ? 'enter' : 'unlock');
+     const [phase, setPhase] = useState<'enter' | 'confirm'>('enter');
      const [error, setError] = useState('');
      const [shake, setShake] = useState(false);
      const refs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)];

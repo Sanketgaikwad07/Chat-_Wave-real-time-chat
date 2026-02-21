@@ -25,7 +25,7 @@ function App() {
     (localStorage.getItem('chat_theme') as 'dark' | 'light') || 'dark'
   );
   const [mobileShowChat, setMobileShowChat] = useState(false);
-  const { blockedIds, markBlocked, markUnblocked, isBlocked } = useBlockedUsers();
+  const { markBlocked, markUnblocked, isBlocked } = useBlockedUsers();
 
   // Apply theme
   useEffect(() => {

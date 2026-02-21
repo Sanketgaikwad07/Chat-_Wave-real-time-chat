@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import type { CallState } from '../types';
 import { socketService } from '../services/socket';
 
@@ -16,7 +16,7 @@ const ICE_SERVERS = {
      ],
 };
 
-export default function CallOverlay({ call, localUserId, onEnd, onAnswer }: Props) {
+export default function CallOverlay({ call, localUserId: _localUserId, onEnd, onAnswer }: Props) {
      const localVideoRef = useRef<HTMLVideoElement>(null);
      const remoteVideoRef = useRef<HTMLVideoElement>(null);
      const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -163,7 +163,6 @@ export default function CallOverlay({ call, localUserId, onEnd, onAnswer }: Prop
 
      const initials = call.remoteName?.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
 
-     const isConnected = call.status === 'connected';
      const isIncoming = call.direction === 'incoming' && call.status === 'ringing';
 
      return (

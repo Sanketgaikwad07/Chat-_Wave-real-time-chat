@@ -27,7 +27,7 @@ interface Props {
      onTyping: (typing: boolean) => void;
 }
 
-export default function ChatInput({ conversationId, receiverId, onSendMessage, onTyping }: Props) {
+export default function ChatInput({ conversationId: _conversationId, receiverId: _receiverId, onSendMessage, onTyping }: Props) {
      const [text, setText] = useState('');
      const [showEmoji, setShowEmoji] = useState(false);
      const [showAttach, setShowAttach] = useState(false);

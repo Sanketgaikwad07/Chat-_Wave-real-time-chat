@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import type { User, Message } from '../types';
 import { api } from '../services/api';
 

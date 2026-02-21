@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { api } from '../services/api';
 
 interface Props {
@@ -8,7 +8,6 @@ interface Props {
 
 export default function VoiceNoteRecorder({ onSend, onCancel }: Props) {
      const [recording, setRecording] = useState(false);
-     const [paused, setPaused] = useState(false);
      const [elapsed, setElapsed] = useState(0);
      const [uploading, setUploading] = useState(false);
      const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
@@ -84,7 +83,6 @@ export default function VoiceNoteRecorder({ onSend, onCancel }: Props) {
      const stopRecording = () => {
           mediaRecorderRef.current?.stop();
           setRecording(false);
-          setPaused(false);
           cancelAnimationFrame(animFrameRef.current);
           if (timerRef.current) clearInterval(timerRef.current);
      };
